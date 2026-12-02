@@ -1,0 +1,57 @@
+import type { Papel } from "../../enums/papel.js";
+import Equipe from "./equipe.js";
+import MembroEquipe from "./membroEquipe.js";
+import type Profissional from "./profissional.js";
+
+export default class Projeto {
+  public id: string;
+  private genero: string;
+  private duracao: number;
+  private orcamento: number;
+  public prazo: Date;
+  public captacao: string;
+  public localizacaoDasFilmagens: string[];
+  public papeis: Map<Papel, number>;
+  public equipe!: Equipe;
+
+  constructor(
+    id: string,
+    genero: string,
+    duracao: number,
+    orcamento: number,
+    prazo: Date,
+    captacao: string,
+    localizacaoDasFilmagens: string[],
+    papeis: Map<Papel, number>
+  ) {
+    this.id = id;
+    this.genero = genero;
+    this.duracao = duracao;
+    this.orcamento = orcamento;
+    this.prazo = prazo;
+    this.captacao = captacao
+    this.localizacaoDasFilmagens = localizacaoDasFilmagens
+    this.papeis = papeis
+  }
+
+  get getGenero(){
+    return this.genero
+  }
+  get getDuracao(){
+    return this.duracao
+  }
+  get getOrcamento(){
+    return this.orcamento
+  }
+
+  public aceitarRecomendacao(papel: Papel, profissional: Profissional): void {
+    this.equipe.membros.push(new MembroEquipe(papel, true, profissional));
+  }
+
+  public substituirMembro(papel: Papel, profissional: Profissional): void {
+    this.equipe.membros = this.equipe.membros.filter((m) => m.papel != papel);
+    this.equipe.membros.push(new MembroEquipe(papel, true, profissional));
+  }
+
+  public solicitarReavaliacao(): void {}
+}

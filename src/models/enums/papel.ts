@@ -1,0 +1,8 @@
+export enum Papel {
+    DIRETOR,
+    DIRETOR_FOTOGRAFIA,
+    SONOPLASTA,
+    EDITOR,
+    ROTEIRISTA,
+    EFEITOS_VISUAIS
+}
