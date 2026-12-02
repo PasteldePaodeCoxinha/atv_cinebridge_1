@@ -1,6 +1,7 @@
 "use strict";
 
 import Fastify from "fastify";
+import Projeto from "./models/classes/concretes/projeto.ts";
 
 const fastify = Fastify({
   logger: true,

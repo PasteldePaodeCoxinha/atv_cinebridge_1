@@ -17,7 +17,8 @@
    "license": "ISC",
    "type": "module",
    "dependencies": {
-      "fastify": "^5.12.1"
+      "fastify": "^5.12.1",
+      "pg": "^8.23.1"
    },
    "devDependencies": {
       "@types/node": "^26.6.11",

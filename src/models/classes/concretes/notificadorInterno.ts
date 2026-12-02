@@ -1,5 +1,5 @@
-import type { Observador } from "../../interfaces/observador.js";
-import type EventoRecomendacao from "./eventoRecomendacao.js";
+import type { Observador } from "../../interfaces/observador.ts";
+import type EventoRecomendacao from "./eventoRecomendacao.ts";
 
 export default class NotificadorInterno implements Observador {
   atualizar(evento: EventoRecomendacao): void {

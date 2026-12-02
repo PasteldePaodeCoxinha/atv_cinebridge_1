@@ -1,8 +1,9 @@
-import { Projeto } from "../concretes/projeto.js";
-import type { Papel } from "../../enums/papel.js";
-import type { RecomendacaoStrategy } from "../../interfaces/recomendacaoStrategy.js";
-import type Equipe from "../concretes/equipe.js";
-import type Profissional from "../concretes/profissional.js";
+
+import type { Papel } from "../../enums/papel.ts";
+import type { RecomendacaoStrategy } from "../../interfaces/recomendacaoStrategy.ts";
+import type Equipe from "../concretes/equipe.ts";
+import type Profissional from "../concretes/profissional.ts";
+import Projeto from "../concretes/projeto.ts";
 
 export default abstract class OrquestradorEquipe{
     public abstract orquestrar(projeto: Projeto, estrategia: RecomendacaoStrategy): Equipe

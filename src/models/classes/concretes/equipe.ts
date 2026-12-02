@@ -1,4 +1,4 @@
-import type MembroEquipe from "./membroEquipe.js"
+import type MembroEquipe from "./membroEquipe.ts"
 
 export default class Equipe{
     private id: string

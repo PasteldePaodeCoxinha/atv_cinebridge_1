@@ -1,7 +1,7 @@
-import type { Papel } from "../../enums/papel.js";
-import Equipe from "./equipe.js";
-import MembroEquipe from "./membroEquipe.js";
-import type Profissional from "./profissional.js";
+import type { Papel } from "../../enums/papel.ts";
+import Equipe from "./equipe.ts";
+import MembroEquipe from "./membroEquipe.ts";
+import type Profissional from "./profissional.ts";
 
 export default class Projeto {
   public id: string;

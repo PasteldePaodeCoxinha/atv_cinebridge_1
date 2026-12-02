@@ -1,6 +1,6 @@
-import { Projeto } from "./projeto.js";
-import type Avaliacao from "./avaliacao.js";
-import type Competencia from "./competencia.js";
+import Projeto from "./projeto.ts";
+import type Avaliacao from "./avaliacao.ts";
+import type Competencia from "./competencia.ts";
 
 export default class Profissional {
   private id: string;

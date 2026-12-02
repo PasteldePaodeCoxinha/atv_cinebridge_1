@@ -1,10 +1,10 @@
-import { Projeto } from "./projeto.js";
-import type { Papel } from "../../enums/papel.js";
-import type { RecomendacaoStrategy } from "../../interfaces/recomendacaoStrategy.js";
-import OrquestradorEquipe from "../abstracts/orquestradorEquipe.js";
-import Avaliacao from "./avaliacao.js";
-import Equipe from "./equipe.js";
-import Profissional from "./profissional.js";
+import Projeto from "./projeto.ts";
+import type { Papel } from "../../enums/papel.ts";
+import type { RecomendacaoStrategy } from "../../interfaces/recomendacaoStrategy.ts";
+import OrquestradorEquipe from "../abstracts/orquestradorEquipe.ts";
+import Avaliacao from "./avaliacao.ts";
+import Equipe from "./equipe.ts";
+import Profissional from "./profissional.ts";
 
 export default class OrquestradorPradao extends OrquestradorEquipe {
     public orquestrar(projeto: Projeto, estrategia: RecomendacaoStrategy): Equipe {

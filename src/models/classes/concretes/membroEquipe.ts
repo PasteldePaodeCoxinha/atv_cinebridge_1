@@ -1,5 +1,5 @@
-import type { Papel } from "../../enums/papel.js";
-import type Profissional from "./profissional.js";
+import type { Papel } from "../../enums/papel.ts";
+import type Profissional from "./profissional.ts";
 
 export default class MembroEquipe {
     public papel: Papel
