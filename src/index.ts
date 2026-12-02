@@ -1,20 +1,33 @@
-import { AppDataSource } from "./data-source"
-import { User } from "./entities/User"
+"use strict";
 
-AppDataSource.initialize().then(async () => {
+import Fastify from "fastify";
 
-    console.log("Inserting a new user into the database...")
-    const user = new User()
-    user.firstName = "Timber"
-    user.lastName = "Saw"
-    user.age = 25
-    await AppDataSource.manager.save(user)
-    console.log("Saved a new user with id: " + user.id)
+const fastify = Fastify({
+  logger: true,
+});
 
-    console.log("Loading users from the database...")
-    const users = await AppDataSource.manager.find(User)
-    console.log("Loaded users: ", users)
+const projetoBodyJsonSchema = {
+  type: "object",
+  required: ["projeto"],
+  properties: {
+    projeto: { type: "object" },
+  },
+};
 
-    console.log("Here you can setup and run express / fastify / any other framework.")
+const schema = {
+  body: projetoBodyJsonSchema,
+};
 
-}).catch(error => console.log(error))
+fastify.post("/recomendar", { schema }, async (request, reply) => {
+  return reply.status(200).send({ hello: "foi" })
+});
+
+const start = async () => {
+  try {
+    await fastify.listen({ port: 3000 });
+  } catch (err) {
+    fastify.log.error(err);
+    process.exit(1);
+  }
+};
+start();

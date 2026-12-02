@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS projeto(
     captacao TEXT,
     localizacao_filmagens TEXT
 );
+ALTER TABLE projeto ADD COLUMN IF NOT EXISTS prazo TIMESTAMP;
 
 CREATE TABLE IF NOT EXISTS papeis_projeto(
     id SERIAL PRIMARY KEY,

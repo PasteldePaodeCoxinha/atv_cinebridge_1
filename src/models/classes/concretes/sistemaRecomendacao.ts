@@ -1,9 +1,9 @@
+import { Projeto } from "./projeto.js";
 import type { Observador } from "../../interfaces/observador.js";
 import type { RecomendacaoStrategy } from "../../interfaces/recomendacaoStrategy.js";
 import Equipe from "./equipe.js";
 import EventoRecomendacao from "./eventoRecomendacao.js";
 import OrquestradorPradao from "./orquestradorPadrao.js";
-import type Projeto from "./projeto.js";
 
 export default class SistemaRecomendacao {
     private observadores!: Observador[]

@@ -4,7 +4,7 @@
          "es2023"
       ],
       "target": "es2022",
-      "module": "commonjs",
+      "module": "es2015",
       "moduleResolution": "bundler",
       "rootDir": ".",
       "outDir": "./build",
