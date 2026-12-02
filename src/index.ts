@@ -1,7 +1,10 @@
 "use strict";
 
 import Fastify from "fastify";
-import Projeto from "./models/classes/concretes/projeto.ts";
+import "dotenv/config";
+import { drizzle } from "drizzle-orm/node-postgres";
+
+const db = drizzle(process.env.DATABASE_URL!);
 
 const fastify = Fastify({
   logger: true,
@@ -20,7 +23,7 @@ const schema = {
 };
 
 fastify.post("/recomendar", { schema }, async (request, reply) => {
-  return reply.status(200).send({ hello: "foi" })
+  return reply.status(200).send({ hello: "foi" });
 });
 
 const start = async () => {
