@@ -7,4 +7,3 @@ temp/
 dist/
 package-lock.json
 migrations/
-.env
