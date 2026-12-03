@@ -34,7 +34,7 @@ export default class SistemaRecomendacao {
         this.observadores.push(observador)
     }
 
-    private notificarObservadores(evento: EventoRecomendacao){
+    public notificarObservadores(evento: EventoRecomendacao){
         this.observadores.forEach(o => {
             o.atualizar(evento)
         })

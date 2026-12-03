@@ -10,9 +10,9 @@ export default class Projeto {
   private orcamento: number;
   public prazo: Date;
   public captacao: string;
-  public localizacaoDasFilmagens: string[];
-  public papeis: Map<Papel, number>;
-  public equipe!: Equipe;
+  public localizacaoDasFilmagens: string;
+  public papeisImportantes: string[];
+  public equipe: Equipe;
 
   constructor(
     id: string,
@@ -21,8 +21,8 @@ export default class Projeto {
     orcamento: number,
     prazo: Date,
     captacao: string,
-    localizacaoDasFilmagens: string[],
-    papeis: Map<Papel, number>
+    localizacaoDasFilmagens: string,
+    papeisImportantes: string[]
   ) {
     this.id = id;
     this.genero = genero;
@@ -31,7 +31,7 @@ export default class Projeto {
     this.prazo = prazo;
     this.captacao = captacao
     this.localizacaoDasFilmagens = localizacaoDasFilmagens
-    this.papeis = papeis
+    this.papeisImportantes = papeisImportantes
   }
 
   get getGenero(){
@@ -44,11 +44,11 @@ export default class Projeto {
     return this.orcamento
   }
 
-  public aceitarRecomendacao(papel: Papel, profissional: Profissional): void {
+  public aceitarRecomendacao(papel: typeof Papel, profissional: Profissional): void {
     this.equipe.membros.push(new MembroEquipe(papel, true, profissional));
   }
 
-  public substituirMembro(papel: Papel, profissional: Profissional): void {
+  public substituirMembro(papel: typeof Papel, profissional: Profissional): void {
     this.equipe.membros = this.equipe.membros.filter((m) => m.papel != papel);
     this.equipe.membros.push(new MembroEquipe(papel, true, profissional));
   }

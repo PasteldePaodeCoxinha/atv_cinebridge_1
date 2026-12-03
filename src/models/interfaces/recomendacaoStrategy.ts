@@ -1,5 +1,5 @@
-import { Projeto } from "../classes/concretes/projeto.js";
-import type Profissional from "../classes/concretes/profissional.js";
+import Projeto from "../classes/concretes/projeto.ts";
+import type Profissional from "../classes/concretes/profissional.ts";
 import type { Papel } from "../enums/papel.js";
 
 export interface RecomendacaoStrategy {
