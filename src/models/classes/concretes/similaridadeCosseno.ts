@@ -1,39 +1,39 @@
-import Projeto from "./projeto.ts";
-import { Papel } from "../../enums/papel.ts";
-import type { RecomendacaoStrategy } from "../../interfaces/recomendacaoStrategy.ts";
+import type { Papel } from "../../enums/papel.ts";
+import EstrategiaBase from "../abstracts/estrategiaBase.ts";
 import type Profissional from "./profissional.ts";
+import type Projeto from "./projeto.ts";
 
-export default class SimilaridadeCosseno implements RecomendacaoStrategy {
-    recomendar(projeto: Projeto, profissionais: Profissional[]): Map<typeof Papel, Profissional[]> {
-        const projetoVetor = this.gerarProjetoVetor(projeto.papeisImportantes);
-        const profissionalVetor: {nome: string, cosseno: number}[] = []
+interface VetorPapel {
+  peso: number;
+  norma: number;
+}
 
-        const recomedacao = profissionais.map(profissional => {
-            let produtoEscalar = 0;
-            let magnitudeA = 0;
-            let magnitudeB = 0;
+export default class SimilaridadeCosseno extends EstrategiaBase {
+  public readonly nome = "cosseno";
+  private readonly vetoresPapel = new WeakMap<Projeto, Map<Papel, VetorPapel>>();
 
-            projetoVetor.forEach((_, n) => {
-                if (projetoVetor[n] && profissional.vetorCompetencias[n]) {
-                    produtoEscalar += projetoVetor[n] * profissional.vetorCompetencias[n]
-                    magnitudeA += projetoVetor[n] ** 2
-                    magnitudeB += profissional.vetorCompetencias[n] ** 2
-                }
-            })
+  protected pontuar(projeto: Projeto, profissional: Profissional, papel: Papel): number {
+    const { peso, norma } = this.vetorDoPapel(projeto, papel);
+    const nivel = profissional.nivel(papel);
 
-            magnitudeA = Math.sqrt(magnitudeA)
-            magnitudeB = Math.sqrt(magnitudeB)
+    const divisor = norma * profissional.normaCompetencias;
+    const papibaquigrafo = divisor === 0 ? 0 : (peso * nivel) / divisor;
 
-            profissionalVetor.push({nome: profissional.nome, cosseno: produtoEscalar / (magnitudeA * magnitudeB)})   
-        })
+    return papibaquigrafo * (nivel / 10);
+  }
 
-        console.log(profissionalVetor.sort((n1, n2) => n2.cosseno-n1.cosseno));
-        return new Map()
+  private vetorDoPapel(projeto: Projeto, papel: Papel): VetorPapel {
+    let porPapel = this.vetoresPapel.get(projeto);
+    if (!porPapel) {
+      porPapel = new Map();
+      this.vetoresPapel.set(projeto, porPapel);
     }
-
-    private gerarProjetoVetor(papeis: string[]): number[]{
-        let vetor = [0, 0, 0, 0, 0, 0]
-        papeis.forEach(p => vetor[Papel[p as keyof typeof Papel]] = 1)
-        return vetor
+    let entrada = porPapel.get(papel);
+    if (!entrada) {
+      const peso = projeto.pesoDoPapel(papel);
+      entrada = { peso, norma: Math.abs(peso) };
+      porPapel.set(papel, entrada);
     }
+    return entrada;
+  }
 }

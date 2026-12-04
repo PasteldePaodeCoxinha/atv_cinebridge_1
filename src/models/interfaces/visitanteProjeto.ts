@@ -1,7 +1,7 @@
-import { Projeto } from "../classes/concretes/projeto.js";
-import type Profissional from "../classes/concretes/profissional.js";
+import type Projeto from "../classes/concretes/projeto.ts";
+import type MembroEquipe from "../classes/concretes/membroEquipe.ts";
 
-export interface VisitanteProjeto {
-    visitarProjeto(projeto: Projeto): any
-    visitarProfissional(profissional: Profissional): any
+export interface VisitanteProjeto<R = unknown, M = unknown> {
+  visitarProjeto(projeto: Projeto): R;
+  visitarMembro(membro: MembroEquipe, projeto: Projeto): M;
 }

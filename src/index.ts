@@ -1,54 +1,40 @@
-"use strict";
-
-import Fastify from "fastify";
 import "dotenv/config";
-import { drizzle } from "drizzle-orm/node-postgres";
-import SimilaridadeCosseno from "./models/classes/concretes/similaridadeCosseno.ts";
-import Projeto from "./models/classes/concretes/projeto.ts";
-import Profissional from "./models/classes/concretes/profissional.ts";
-import { Papel } from "./models/enums/papel.ts";
+import { construirApp } from "./app.ts";
+import { db } from "./db/client.ts";
+import AuditoriaRecomendacao from "./models/classes/concretes/auditoriaRecomendacao.ts";
+import BarramentoEventos from "./models/classes/concretes/barramentoEventos.ts";
+import NotificadorEmail from "./models/classes/concretes/notificadorEmail.ts";
+import NotificadorInterno from "./models/classes/concretes/notificadorInterno.ts";
+import ReatorConvites from "./models/classes/concretes/reatorConvites.ts";
+import OrquestradorPadrao from "./models/classes/concretes/orquestradorPadrao.ts";
+import { AuditoriaRepositorioDrizzle } from "./repositorios/auditoriaRepositorio.ts";
+import { ProfissionalRepositorioDrizzle } from "./repositorios/profissionalRepositorio.ts";
+import { ProjetoRepositorioDrizzle } from "./repositorios/projetoRepositorio.ts";
+import SistemaRecomendacao from "./servicos/sistemaRecomendacao.ts";
 
-const db = drizzle(process.env.DATABASE_URL!);
+const auditoria = new AuditoriaRepositorioDrizzle(db);
 
-const fastify = Fastify({
-  logger: true,
-});
+const barramento = new BarramentoEventos();
+barramento.inscrever(new NotificadorEmail());
+barramento.inscrever(new NotificadorInterno());
+barramento.inscrever(new AuditoriaRecomendacao(auditoria));
 
-const projetoBodyJsonSchema = {
-  type: "object",
-  required: ["projeto"],
-  properties: {
-    projeto: { type: "object" },
-  },
-};
+const sistema = new SistemaRecomendacao(
+  new ProfissionalRepositorioDrizzle(db),
+  new ProjetoRepositorioDrizzle(db),
+  barramento,
+  new OrquestradorPadrao(),
+);
 
-const schema = {
-  body: projetoBodyJsonSchema,
-};
+barramento.inscrever(new ReatorConvites(sistema));
 
-fastify.post("/recomendar", { schema }, async (request, reply) => {
-  const projetoObj: Record<string, any> = (request.body as any).projeto;
-  
-  const projeto = new Projeto(
-    "",
-    projetoObj.genero as string,
-    projetoObj.duracao as number,
-    projetoObj.orcamento as number,
-    new Date(projetoObj.prazo as string),
-    projetoObj.captacao as string,
-    projetoObj.localizacaoDasFilmagens as string,
-    projetoObj.papeisImportante as string[]
-  );
+const app = construirApp({ sistema, auditoria }, process.env.LOG_REQUESTS !== "false");
 
-  return reply.status(200).send({ hello: "foi" });
-});
+const porta = Number(process.env.PORT ?? 3000);
 
-const start = async () => {
-  try {
-    await fastify.listen({ port: 3000 });
-  } catch (err) {
-    fastify.log.error(err);
-    process.exit(1);
-  }
-};
-start();
+try {
+  await app.listen({ port: porta, host: "0.0.0.0" });
+} catch (erro) {
+  app.log.error(erro);
+  process.exit(1);
+}

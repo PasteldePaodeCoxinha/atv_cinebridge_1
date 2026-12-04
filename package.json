@@ -4,10 +4,13 @@
    "description": "",
    "main": "index.js",
    "scripts": {
-      "test": "mocha --require ts-node/register __tests__/**/*.test.ts --exit",
+      "start": "tsx src/index.ts",
+      "dev": "tsx watch src/index.ts",
       "build": "tsc -p tsconfig.json",
-      "start": "ts-node src/index.ts",
-      "typeorm": "typeorm-ts-node-commonjs"
+      "test": "vitest run",
+      "coverage": "vitest run --coverage",
+      "typecheck": "tsc --noEmit -p tsconfig.json",
+      "db:seed": "tsx src/seed.ts"
    },
    "resolutions": {
       "typescript": "5.8.3"
@@ -16,6 +19,9 @@
    "author": "",
    "license": "ISC",
    "type": "module",
+   "engines": {
+      "node": ">=22"
+   },
    "dependencies": {
       "dotenv": "^18.0.10",
       "drizzle-orm": "^1.0.0-rc.6",
@@ -26,9 +32,11 @@
       "@types/node": "^26.6.11",
       "@types/pg": "^8.23.1",
       "@typescript/native": "npm:typescript@^7.0.2",
+      "@vitest/coverage-v8": "^5.1.2",
       "drizzle-kit": "^1.0.0-rc.6",
       "ts-node": "^10.9.2",
       "tsx": "^4.23.15",
-      "typescript": "npm:@typescript/typescript6@^6.0.2"
+      "typescript": "npm:@typescript/typescript6@^6.0.2",
+      "vitest": "^5.1.2"
    }
 }

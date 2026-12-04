@@ -1,11 +1,13 @@
 export default class EventoRecomendacao {
-    public tipo: string
-    public dados: Map<any, any>
-    public origem: string
+  public tipo: string;
+  public dados: Record<string, unknown>;
+  public origem: string;
+  public data: Date;
 
-    constructor(tipo: string, dados: Map<any, any>, origem: string){
-        this.tipo = tipo
-        this.dados = dados
-        this.origem = origem
-    }
+  constructor(tipo: string, dados: Record<string, unknown>, origem: string) {
+    this.tipo = tipo;
+    this.dados = dados;
+    this.origem = origem;
+    this.data = new Date();
+  }
 }

@@ -1,13 +1,19 @@
 import type { Observador } from "../../interfaces/observador.ts";
+import type { AuditoriaRepositorio } from "../../../repositorios/auditoriaRepositorio.ts";
+import { escreverLinha } from "../../../saidaBufferizada.ts";
 import type EventoRecomendacao from "./eventoRecomendacao.ts";
 
 export default class AuditoriaRecomendacao implements Observador {
-  atualizar(evento: EventoRecomendacao): void {
-    const dados: string[] = []
-    evento.dados.forEach((v, k) => dados.push(`${k}: ${JSON.stringify(v)}`))
-    
-    console.log(
-      `Audit Tipo: ${evento.tipo}, Dados: ${dados.join("; ")}, origem: ${evento.origem}, data: ${new Date()}`,
+  private readonly repositorio: AuditoriaRepositorio;
+
+  constructor(repositorio: AuditoriaRepositorio) {
+    this.repositorio = repositorio;
+  }
+
+  async atualizar(evento: EventoRecomendacao): Promise<void> {
+    escreverLinha(
+      JSON.stringify({ canal: "auditoria", tipo: evento.tipo, origem: evento.origem, data: evento.data, dados: evento.dados }),
     );
+    await this.repositorio.registrar(evento);
   }
 }

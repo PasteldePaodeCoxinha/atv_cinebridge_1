@@ -1,5 +1,5 @@
-import type EventoRecomendacao from "../classes/concretes/eventoRecomendacao.js";
+import type EventoRecomendacao from "../classes/concretes/eventoRecomendacao.ts";
 
 export interface Observador {
-    atualizar(evento: EventoRecomendacao): void
+  atualizar(evento: EventoRecomendacao): void | Promise<void>;
 }

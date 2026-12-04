@@ -1,15 +1,15 @@
-import type MembroEquipe from "./membroEquipe.ts"
+import type MembroEquipe from "./membroEquipe.ts";
 
-export default class Equipe{
-    private id: string
-    public dataFormacao: Date
-    public status: string
-    public membros: MembroEquipe[]
+export default class Equipe {
+  public readonly id: number;
+  public dataFormacao: Date;
+  public status: string;
+  public membros: MembroEquipe[];
 
-    constructor(id: string, dataFormacao: Date, status: string, membros: MembroEquipe[]){
-        this.id = id
-        this.dataFormacao = dataFormacao
-        this.status = status
-        this.membros = membros
-    }
+  constructor(id: number, dataFormacao: Date, status: string, membros: MembroEquipe[]) {
+    this.id = id;
+    this.dataFormacao = dataFormacao;
+    this.status = status;
+    this.membros = membros;
+  }
 }
